@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import hello_notes
+# Імпортуємо нову назву функції
+from .views import notes_index
 
 urlpatterns = [
-    # Маршрут всередині самого застосунку notes
-    path('', hello_notes, name='hello_notes'),
+    # Замість hello_notes підставляємо notes_index
+    path('', notes_index, name='notes_index'),
 ]

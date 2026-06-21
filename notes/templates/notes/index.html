@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мої Нотатки</title>
+    <link rel="stylesheet" href="{% static 'notes/css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>Додаток "Нотатки"</h1>
+    </header>
+
+    <main class="container">
+      <h2>Список ваших нотаток:</h2>
+      <div class="notes-list">
+        {% for note in notes %}
+        <div class="note-card">
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.content }}</p>
+          <span class="date">{{ note.created_at }}</span>
+        </div>
+        {% empty %}
+        <p>Нотаток поки немає.</p>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+</html>
